@@ -156,8 +156,19 @@ def build_padding_mask(token_ids, pad_id):
     
     return (token_ids!=pad_id)[:, None, None, :]
 
-# Step 15 - build_causal_mask (not yet solved)
-# TODO: implement
+# Step 15 - build_causal_mask
+import torch
+
+def build_causal_mask(seq_len):
+    """Return a (1, 1, seq_len, seq_len) bool mask, True on and below diagonal."""
+    # TODO: build a lower-triangular boolean causal mask of shape (1, 1, seq_len, seq_len)
+    
+    pad = torch.zeros(seq_len, seq_len, dtype=torch.bool)
+
+    for i in range(seq_len):
+        pad[i, :i+1] = True
+
+    return pad[None, None, :, :]
 
 # Step 16 - combine_padding_and_causal_masks (not yet solved)
 # TODO: implement
