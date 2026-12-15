@@ -578,6 +578,9 @@ def init_encoder_layer_parameters(d_model, num_heads, d_ff):
     """Return a dict of leaf tensors with requires_grad=True for one encoder layer."""
     # TODO: allocate w_q, w_k, w_v, w_o, w1, b1, w2, b2, attn_gamma, attn_beta, ffn_gamma, ffn_beta.
     
+    assert d_model % num_heads == 0, f"d_model={d_model} not divisible by num_heads={num_heads}"        
+
+
     def weight(fan_in, fan_out):
 
         return (torch.randn(fan_in, fan_out)/math.sqrt(fan_in)).requires_grad_()
