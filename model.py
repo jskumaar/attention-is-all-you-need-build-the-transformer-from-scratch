@@ -570,8 +570,39 @@ def run_transformer_forward(src_ids, tgt_ids, model_params, num_heads, pad_id):
 
     return prob
 
-# Step 52 - init_encoder_layer_parameters (not yet solved)
-# TODO: implement
+# Step 52 - init_encoder_layer_parameters
+import torch
+import math
+
+def init_encoder_layer_parameters(d_model, num_heads, d_ff):
+    """Return a dict of leaf tensors with requires_grad=True for one encoder layer."""
+    # TODO: allocate w_q, w_k, w_v, w_o, w1, b1, w2, b2, attn_gamma, attn_beta, ffn_gamma, ffn_beta.
+    
+    def weight(fan_in, fan_out):
+
+        return (torch.randn(fan_in, fan_out)/math.sqrt(fan_in)).requires_grad_()
+
+    def zeros(d):
+
+        return torch.zeros(d, requires_grad = True)
+
+    def ones(d):
+
+        return torch.ones(d, requires_grad=True)
+
+
+    return {'w_q': weight(d_model, d_model), 
+            'w_k': weight(d_model, d_model), 
+            'w_v': weight(d_model, d_model), 
+            'w_o': weight(d_model, d_model),
+            'w1': weight(d_model, d_ff), 
+            'w2': weight(d_ff, d_model), 
+            'b1': zeros(d_ff), 
+            'b2': zeros(d_model), 
+            'attn_gamma': ones(d_model), 
+            'attn_beta': zeros(d_model),
+            'ffn_gamma': ones(d_model), 
+            'ffn_beta': zeros(d_model)}
 
 # Step 53 - init_decoder_layer_parameters (not yet solved)
 # TODO: implement
